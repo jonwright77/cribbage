@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cribbage — a game for two</title>
+<meta name="theme-color" content="#0a2c20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div class="brand"><span class="suit">♠</span>CRIBBAGE</div>
+    <div id="players">
+      <div class="player p0" id="pl0"><span class="dot"></span><span class="nm"></span><span class="sc">0</span><span class="dealTag" hidden>D</span></div>
+      <div class="player p1" id="pl1"><span class="dot"></span><span class="nm"></span><span class="sc">0</span><span class="dealTag" hidden>D</span></div>
+    </div>
+    <div class="tools">
+      <button id="muteBtn" class="icon" title="Sound on/off">🔊</button>
+      <button id="helpBtn" class="icon" title="How to play">?</button>
+    </div>
+  </header>
+
+  <div id="boardWrap">
+    <svg id="board" viewBox="0 0 940 356" preserveAspectRatio="xMidYMid meet" aria-label="Cribbage board"></svg>
+  </div>
+
+  <main id="table">
+    <div id="topRow">
+      <div id="oppArea" class="zone">
+        <div class="label" id="oppLabel">OPPONENT</div>
+        <div id="oppHand" class="hand opp"></div>
+      </div>
+      <div id="cribArea" class="zone">
+        <div class="label">CRIB<span id="cribOwner"></span></div>
+        <div id="cribCards" class="hand mini"></div>
+      </div>
+      <div id="starterArea" class="zone">
+        <div class="label">STARTER</div>
+        <div id="starterCard"></div>
+      </div>
+    </div>
+
+    <div id="playRow">
+      <div id="countChip" hidden><span id="countNum">0</span><small>COUNT</small></div>
+      <div id="trick"></div>
+    </div>
+
+    <div id="turnHint"></div>
+
+    <div id="myArea">
+      <div id="myHand" class="hand mine"></div>
+      <div id="actionBar">
+        <button id="discardBtn" class="primary" hidden>Send to crib</button>
+        <button id="nextBtn" class="primary" hidden>Next hand</button>
+        <button id="rematchBtn" class="primary" hidden>Rematch</button>
+        <button id="freeSeatBtn" class="ghost small" data-action="freeSeat" hidden>Free seat</button>
+        <button id="leaveBtn" class="ghost small" data-action="leave" hidden>Leave table</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="toasts" aria-live="polite"></div>
+
+  <!-- login ------------------------------------------------------------- -->
+  <div id="loginScreen" class="overlay">
+    <div class="panel">
+      <h1><span class="suit">♠</span> CRIBBAGE</h1>
+      <p class="sub">Two players · first to 121</p>
+      <input id="nameInput" maxlength="12" placeholder="Your name" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <button id="sitBtn" class="primary big">Take a seat</button>
+      <p class="err" id="loginErr"></p>
+    </div>
+  </div>
+
+  <!-- dynamic overlay: waiting / watching / show / win -------------------- -->
+  <div id="overlay" class="overlay" hidden></div>
+
+  <!-- help --------------------------------------------------------------- -->
+  <div id="helpOverlay" class="overlay" hidden>
+    <div class="panel wide">
+      <h2>How to play</h2>
+      <div class="rules">
+        <p><b>Deal.</b> Six cards each; both players put two face down in the dealer's crib. The non-dealer cuts a starter card. If it is a jack the dealer pegs <b>two for his heels</b>.</p>
+        <p><b>The play.</b> The non-dealer leads. Take turns laying a card without the running count passing 31, scoring for: <b>fifteen</b> (2), <b>thirty-one</b> (2), <b>pair</b> (2), <b>pair royal</b> (6), <b>double pair royal</b> (12), and <b>runs</b> of three or more (1 per card). A player who cannot play says <b>go</b>; the other carries on, and takes 1 for the go — or 2 for thirty-one. The last card scores 1.</p>
+        <p><b>The show.</b> Count your four cards with the starter: <b>fifteens</b> (2 each), <b>pairs</b> (2), <b>runs</b> (1 per card, doubled for duplicates), a <b>flush</b> (4, or 5 with a matching starter — the crib needs all five), and <b>one for his nob</b> (the jack of the starter's suit, 1). Non-dealer's hand counts first, then the dealer's hand, then the crib.</p>
+        <p><b>Win.</b> First to 121. The game stops the moment a player gets there.</p>
+      </div>
+      <button class="primary big" data-action="closeHelp">Got it</button>
+    </div>
+  </div>
+
+</div>
+<script src="client.js"></script>
+</body>
+</html>

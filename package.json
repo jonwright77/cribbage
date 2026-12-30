@@ -1,0 +1,12 @@
+{
+  "name": "cribbage",
+  "version": "1.0.0",
+  "description": "Two-player cribbage for the browser — a shared board, a full rules engine, no dependencies",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}
